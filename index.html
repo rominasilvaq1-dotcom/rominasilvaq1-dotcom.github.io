@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>CV - Romina Silva | Psicología Organizacional</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CV online de Romina Silva, estudiante de Psicología Organizacional con experiencia en desarrollo humano y mejora organizacional." />
+
+  <!-- Fuente limpia y profesional -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Paleta asociada a psicología organizacional: profesional + humana */
+      --color-bg: #f5f7fb;
+      --color-card: #ffffff;
+      --color-primary: #1f3b4d;   /* azul profundo, profesional */
+      --color-accent: #26a69a;    /* verde-menta, humano/people & HR */
+      --color-accent-soft: #e3f5f3;
+      --color-purple: #6a4c93;    /* toque de psicología */
+      --color-text: #1f2933;
+      --color-text-muted: #6b7280;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.12);
+      --radius-lg: 18px;
+      --radius-full: 999px;
+      --transition-fast: 0.2s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #e0f2ff 0, #f5f7fb 40%, #f5f7fb 100%);
+      color: var(--color-text);
+      line-height: 1.6;
+      padding: 24px 16px;
+    }
+
+    .cv-wrapper {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #ffffff 0%, #f8fbff 30%, #ffffff 100%);
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 0;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    /* COLUMNA IZQUIERDA (perfil / contacto) */
+    .cv-sidebar {
+      background: radial-gradient(circle at top, #1f3b4d 0, #14212b 40%, #101826 100%);
+      color: #e5f2ff;
+      padding: 32px 26px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      position: relative;
+    }
+
+    .sidebar-badge {
+      position: absolute;
+      inset: auto 22px 22px auto;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(38, 166, 154, 0.08);
+      color: #a5f3fc;
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      backdrop-filter: blur(4px);
+    }
+
+    .profile-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 26px;
+      border: 2px solid rgba(148, 163, 184, 0.5);
+      background: radial-gradient(circle at 30% 0, #26a69a 0, #6a4c93 40%, #111827 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 700;
+      color: #f9fafb;
+      box-shadow: 0 15px 35px rgba(15, 23, 42, 0.6);
+    }
+
+    .name {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .role {
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #a5f3fc;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .role-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.3);
+    }
+
+    .about {
+      font-size: 13px;
+      color: #d1e4ff;
+    }
+
+    .sidebar-section {
+      margin-top: 10px;
+    }
+
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+
+    .contact-list,
+    .chip-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .contact-label {
+      font-weight: 500;
+      color: #bfdbfe;
+      margin-right: 4px;
+    }
+
+    .contact-link {
+      color: #e0f2fe;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .contact-link:hover {
+      text-decoration: underline;
+    }
+
+    .chip-list {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: #e5f3ff;
+      font-size: 12px;
+      gap: 6px;
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .chip-soft {
+      background: rgba(38, 166, 154, 0.16);
+      border-color: rgba(45, 212, 191, 0.5);
+      color: #e0f2f1;
+    }
+
+    .lang-item span {
+      font-weight: 500;
+      color: #e0f2fe;
+    }
+
+    /* COLUMNA DERECHA (contenido principal) */
+    .cv-main {
+      padding: 32px 32px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .main-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.5);
+    }
+
+    .tagline {
+      font-size: 14px;
+      color: var(--color-text-muted);
+      max-width: 520px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      background: var(--color-accent-soft);
+      color: var(--color-primary);
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      gap: 6px;
+      border: 1px solid rgba(45, 212, 191, 0.6);
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--color-accent);
+    }
+
+    .cv-section {
+      display: grid;
+      grid-template-columns: minmax(140px, 180px) 1fr;
+      gap: 18px 32px;
+      align-items: flex-start;
+    }
+
+    .cv-section-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      position: relative;
+      padding-top: 4px;
+    }
+
+    .cv-section-title::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 22px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(to right, var(--color-accent), var(--color-purple));
+    }
+
+    .section-content {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .item {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(248, 250, 252, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .item-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    .item-subtitle {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-purple);
+    }
+
+    .item-meta {
+      font-size: 12px;
+      color: var(--color-text-muted);
+    }
+
+    .item-list {
+      margin-top: 6px;
+      margin-left: 16px;
+      font-size: 13px;
+      color: var(--color-text);
+    }
+
+    .item-list li {
+      margin-bottom: 4px;
+    }
+
+    .badge-inline {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background: rgba(38, 166, 154, 0.12);
+      color: var(--color-primary);
+      font-size: 11px;
+      margin-left: 6px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px 12px;
+    }
+
+    .bullets-compact {
+      margin-left: 16px;
+      font-size: 13px;
+    }
+
+    .bullets-compact li {
+      margin-bottom: 3px;
+    }
+
+    .refs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px 14px;
+    }
+
+    .ref-item {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(248, 250, 252, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 13px;
+    }
+
+    .ref-name {
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    .ref-role {
+      color: var(--color-text-muted);
+      font-size: 12px;
+    }
+
+    .ref-phone {
+      margin-top: 4px;
+      font-size: 12px;
+    }
+
+    .footer-note {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--color-text-muted);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .cv-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .cv-sidebar {
+        border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+      }
+
+      .sidebar-badge {
+        position: static;
+        align-self: flex-start;
+        margin-top: 8px;
+      }
+
+      .cv-main {
+        padding: 22px 18px 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 16px 8px;
+      }
+
+      .cv-wrapper {
+        border-radius: 18px;
+      }
+
+      .cv-section {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .cv-section-title {
+        font-size: 12px;
+      }
+
+      .item {
+        padding: 9px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cv-wrapper">
+    <!-- Sidebar -->
+    <aside class="cv-sidebar">
+      <div class="profile-header">
+        <div class="avatar">RS</div>
+        <div>
+          <div class="name">Romina Silva</div>
+          <div class="role">
+            <span class="role-dot"></span>
+            Psicología Organizacional
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-title">Contacto</h3>
+        <ul class="contact-list">
+          <li>
+            <span class="contact-label">Teléfono:</span>
+            <span>***</span>
+          </li>
+          <li>
+            <span class="contact-label">Dirección:</span>
+            <span>***</span>
+          </li>
+          <li>
+            <span class="contact-label">Correo:</span>
+            <a class="contact-link" href="mailto:romina.silva.work@gmail.com">romina.silva.work@gmail.com</a>
+          </li>
+          <li>
+            <span class="contact-label">LinkedIn:</span>
+            <a class="contact-link" href="https://www.linkedin.com/in/romina-silva-" target="_blank" rel="noopener noreferrer">
+              www.linkedin.com/in/romina-silva-
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-title">Habilidades técnicas</h3>
+        <ul class="chip-list">
+          <li class="chip chip-soft">
+            <span class="chip-dot"></span> Excel
+          </li>
+          <li class="chip chip-soft">
+            <span class="chip-dot"></span> Google Workspace
+          </li>
+          <li class="chip chip-soft">
+            <span class="chip-dot"></span> Canva
+          </li>
+          <li class="chip chip-soft">
+            <span class="chip-dot"></span> IA aplicada a gestión humana
+          </li>
+          <li class="chip chip-soft">
+            <span class="chip-dot"></span> Tests psicométricos
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-title">Habilidades blandas</h3>
+        <ul class="chip-list">
+          <li class="chip">
+            <span class="chip-dot"></span> Trabajo en equipo
+          </li>
+          <li class="chip">
+            <span class="chip-dot"></span> Adaptabilidad
+          </li>
+          <li class="chip">
+            <span class="chip-dot"></span> Innovación y creatividad
+          </li>
+          <li class="chip">
+            <span class="chip-dot"></span> Liderazgo colaborativo
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-title">Idiomas</h3>
+        <ul class="contact-list">
+          <li class="lang-item">
+            <span>Español</span> – Nativo
+          </li>
+          <li class="lang-item">
+            <span>Inglés</span> – Avanzado (TOEFL ITP B2)
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-title">Logros académicos</h3>
+        <ul class="contact-list">
+          <li>Co capitana de “Escuela Psinance” 2025</li>
+          <li>Ganadora Beca 100 Mejores - 60%</li>
+          <li>Mentora en Change Makers 2023</li>
+          <li>Colegio Saint George: Mejor Promedio General 2022</li>
+          <li>TOEFL ITP: B2 Certificate</li>
+          <li>Colegio Saint George: Mejor Promedio General 2021</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-title">Formación complementaria</h3>
+        <ul class="contact-list">
+          <li>Comunitec: Taller de Oratoria</li>
+          <li>UPB: Taller de Liderazgo “Change Makers 2022”</li>
+          <li>Rotary: Escuela Internacional de Líderes Ambientales</li>
+          <li>Florida, EE.UU: Segundo Programa Formación de Líderes</li>
+          <li>Florida, EE.UU: Liderazgo Interno</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-badge">
+        People &amp; Process Oriented
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="cv-main">
+      <header class="main-header">
+        <p class="tagline">
+          Me apasiona el análisis de procesos internos, el desarrollo humano y la mejora organizacional. Combino pensamiento analítico, adaptabilidad y liderazgo colaborativo para diseñar soluciones que optimicen el trabajo en equipo y alineen las necesidades de las personas con los objetivos de la empresa.
+        </p>
+        <div class="pill">
+          <span class="pill-dot"></span>
+          Talento &amp; Cultura
+        </div>
+      </header>
+
+      <!-- Formación -->
+      <section class="cv-section">
+        <h2 class="cv-section-title">Formación</h2>
+        <div class="section-content">
+          <article class="item">
+            <div class="item-header">
+              <div>
+                <h3 class="item-title">Licenciatura en Psicología Organizacional</h3>
+                <p class="item-subtitle">Universidad Privada Boliviana (UPB)</p>
+              </div>
+              <div class="item-meta">
+                2023 – 2026
+              </div>
+            </div>
+            <p class="item-meta">
+              Promedio: <strong>93.44</strong>
+            </p>
+          </article>
+
+          <article class="item">
+            <div class="item-header">
+              <div>
+                <h3 class="item-title">Bachillerato en Humanidades</h3>
+                <p class="item-subtitle">Colegio Saint George</p>
+              </div>
+              <div class="item-meta">
+                2022
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Experiencia -->
+      <section class="cv-section">
+        <h2 class="cv-section-title">Experiencia</h2>
+        <div class="section-content">
+          <article class="item">
+            <div class="item-header">
+              <div>
+                <h3 class="item-title">Pasante de Operaciones</h3>
+                <p class="item-subtitle">Empresa de Transporte de Valores (ETV)</p>
+              </div>
+              <div class="item-meta">
+                Junio – Julio 2025 · 168 h
+              </div>
+            </div>
+            <p class="item-meta">Entorno corporativo · Operaciones · Análisis</p>
+            <ul class="item-list">
+              <li>Apoyé en el control de rutas de cajeros automáticos y coordinación con tripulaciones.</li>
+              <li>Gestioné claves electrónicas, reforzando la rigurosidad y el orden en procesos sensibles.</li>
+              <li>Fortalecí habilidades de análisis, organización y comunicación bajo presión.</li>
+            </ul>
+          </article>
+
+          <article class="item">
+            <div class="item-header">
+              <div>
+                <h3 class="item-title">Asistente de Terapia (Voluntariado supervisado)</h3>
+                <p class="item-subtitle">Centro Terapéutico Integral “Espiral”</p>
+              </div>
+              <div class="item-meta">
+                Dic 2024 – Ene 2025 · 100 h
+              </div>
+            </div>
+            <p class="item-meta">Niñez · Autismo · Intervención supervisada</p>
+            <ul class="item-list">
+              <li>Colaboré en sesiones con niños con autismo, pasando de observación inicial a intervención supervisada.</li>
+              <li>Desarrollé empatía, pensamiento crítico y manejo en contextos sensibles junto a padres y terapeutas.</li>
+              <li>Fortalecí mi capacidad de contención emocional y comunicación clara en situaciones complejas.</li>
+            </ul>
+          </article>
+
+          <article class="item">
+            <div class="item-header">
+              <div>
+                <h3 class="item-title">Práctica Académica – Neuropsicología II</h3>
+                <p class="item-subtitle">Universidad Privada Boliviana</p>
+              </div>
+              <div class="item-meta">
+                Sept – Oct 2023
+              </div>
+            </div>
+            <p class="item-meta">Evaluación · Análisis · Observación clínica</p>
+            <ul class="item-list">
+              <li>Apliqué pruebas neuropsicológicas bajo supervisión docente siguiendo protocolos establecidos.</li>
+              <li>Reforcé mi capacidad de observación clínica y análisis de indicadores cognitivos.</li>
+              <li>Me familiaricé con herramientas de evaluación útiles para contextos organizacionales y educativos.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Habilidades resumen -->
+      <section class="cv-section">
+        <h2 class="cv-section-title">Resumen de habilidades</h2>
+        <div class="section-content">
+          <div class="grid-2">
+            <div class="item">
+              <h3 class="item-title">En gestión humana</h3>
+              <ul class="bullets-compact">
+                <li>Comprensión de procesos internos y clima organizacional.</li>
+                <li>Uso de IA aplicada a selección, evaluación y desarrollo.</li>
+                <li>Aplicación y evaluación de tests psicométricos básicos.</li>
+                <li>Orientación a mejora continua y experiencias de las personas.</li>
+              </ul>
+            </div>
+            <div class="item">
+              <h3 class="item-title">En trabajo en equipo</h3>
+              <ul class="bullets-compact">
+                <li>Liderazgo colaborativo en proyectos académicos y extracurriculares.</li>
+                <li>Capacidad de adaptación a distintos contextos y equipos.</li>
+                <li>Comunicación clara, asertiva y orientada a soluciones.</li>
+                <li>Creatividad para proponer mejoras en procesos de trabajo.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Referencias -->
+      <section class="cv-section">
+        <h2 class="cv-section-title">Referencias laborales</h2>
+        <div class="section-content">
+          <div class="refs-grid">
+            <div class="ref-item">
+              <div class="ref-name">Mgtr. Melina Reyes Dorado Gutierrez PhD.</div>
+              <div class="ref-role">
+                Psicóloga Organizacional · Jefa de Carrera de Psicología Organizacional UPB
+              </div>
+              <div class="ref-phone">
+                Teléfono: 60349557
+              </div>
+            </div>
+            <div class="ref-item">
+              <div class="ref-name">Mgtr. Alfonzo Cabrera Villarroel</div>
+              <div class="ref-role">
+                Psicólogo Clínico · Psicólogo del Centro Terapéutico “Espiral”
+              </div>
+              <div class="ref-phone">
+                Teléfono: 74691479
+              </div>
+            </div>
+          </div>
+          <p class="footer-note">
+            Referencias disponibles para ampliar información sobre desempeño académico, clínico y organizacional.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
